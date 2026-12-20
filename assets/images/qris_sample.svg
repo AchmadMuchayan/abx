@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 520" width="400" height="520">
+  <defs>
+    <linearGradient id="qrisHeaderGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#bf161c"/>
+      <stop offset="100%" stop-color="#910e14"/>
+    </linearGradient>
+    <filter id="cardShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#000000" flood-opacity="0.15"/>
+    </filter>
+  </defs>
+
+  <!-- Card Background -->
+  <rect x="10" y="10" width="380" height="500" rx="20" fill="#ffffff" filter="url(#cardShadow)" stroke="#e5e7eb" stroke-width="2"/>
+
+  <!-- Top Red QRIS Banner -->
+  <rect x="10" y="10" width="380" height="70" rx="20" fill="url(#qrisHeaderGrad)"/>
+  <rect x="10" y="55" width="380" height="25" fill="url(#qrisHeaderGrad)"/>
+
+  <!-- QRIS Header Text -->
+  <text x="200" y="44" font-family="'Plus Jakarta Sans', sans-serif" font-weight="900" font-size="24" fill="#ffffff" text-anchor="middle" letter-spacing="2">QRIS</text>
+  <text x="200" y="66" font-family="'Plus Jakarta Sans', sans-serif" font-weight="600" font-size="10" fill="#ffffff" text-anchor="middle" letter-spacing="1">QR CODE INDONESIA STANDAR</text>
+
+  <!-- Merchant Name & Info -->
+  <text x="200" y="112" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="15" fill="#111827" text-anchor="middle">JAVA IN PARADISE ECO RESORT</text>
+  <text x="200" y="128" font-family="'Plus Jakarta Sans', sans-serif" font-weight="500" font-size="11" fill="#6b7280" text-anchor="middle">NMID: ID1020268491024 / A01</text>
+
+  <!-- QR Code Frame -->
+  <rect x="65" y="145" width="270" height="270" rx="14" fill="#f9fafb" stroke="#e5e7eb" stroke-width="2"/>
+
+  <!-- Simulated QR Pattern -->
+  <!-- Top Left Finder Pattern -->
+  <rect x="85" y="165" width="56" height="56" rx="6" fill="#111827"/>
+  <rect x="95" y="175" width="36" height="36" rx="4" fill="#ffffff"/>
+  <rect x="103" y="183" width="20" height="20" rx="2" fill="#111827"/>
+
+  <!-- Top Right Finder Pattern -->
+  <rect x="259" y="165" width="56" height="56" rx="6" fill="#111827"/>
+  <rect x="269" y="175" width="36" height="36" rx="4" fill="#ffffff"/>
+  <rect x="277" y="183" width="20" height="20" rx="2" fill="#111827"/>
+
+  <!-- Bottom Left Finder Pattern -->
+  <rect x="85" y="339" width="56" height="56" rx="6" fill="#111827"/>
+  <rect x="95" y="349" width="36" height="36" rx="4" fill="#ffffff"/>
+  <rect x="103" y="357" width="20" height="20" rx="2" fill="#111827"/>
+
+  <!-- QR Internal Data Grid (Simulated high-density blocks) -->
+  <g fill="#1f2937">
+    <rect x="155" y="165" width="12" height="12"/>
+    <rect x="175" y="165" width="12" height="24"/>
+    <rect x="195" y="165" width="24" height="12"/>
+    <rect x="230" y="165" width="12" height="12"/>
+    
+    <rect x="155" y="185" width="12" height="12"/>
+    <rect x="195" y="185" width="12" height="24"/>
+    <rect x="220" y="185" width="22" height="12"/>
+
+    <rect x="85" y="235" width="12" height="24"/>
+    <rect x="110" y="235" width="24" height="12"/>
+    <rect x="145" y="225" width="12" height="34"/>
+    <rect x="170" y="220" width="20" height="20"/>
+    <rect x="200" y="230" width="15" height="15"/>
+    <rect x="225" y="220" width="25" height="12"/>
+    <rect x="260" y="235" width="15" height="25"/>
+    <rect x="285" y="235" width="30" height="12"/>
+
+    <rect x="155" y="270" width="90" height="20" rx="4" fill="#0A2619"/>
+    <!-- Center Logo Badge -->
+    <rect x="180" y="260" width="40" height="40" rx="8" fill="#D4AF37"/>
+    <text x="200" y="285" font-family="'Plus Jakarta Sans', sans-serif" font-weight="900" font-size="14" fill="#0A2619" text-anchor="middle">JIP</text>
+
+    <rect x="85" y="280" width="24" height="12"/>
+    <rect x="120" y="280" width="15" height="25"/>
+    <rect x="280" y="270" width="35" height="14"/>
+    <rect x="285" y="295" width="15" height="20"/>
+
+    <rect x="155" y="320" width="20" height="20"/>
+    <rect x="185" y="320" width="25" height="12"/>
+    <rect x="220" y="325" width="25" height="25"/>
+    <rect x="255" y="320" width="20" height="12"/>
+    <rect x="285" y="335" width="25" height="25"/>
+
+    <rect x="155" y="355" width="15" height="30"/>
+    <rect x="180" y="360" width="25" height="15"/>
+    <rect x="220" y="365" width="25" height="20"/>
+    <rect x="255" y="355" width="15" height="30"/>
+  </g>
+
+  <!-- Supported Payment Icons Footer -->
+  <text x="200" y="445" font-family="'Plus Jakarta Sans', sans-serif" font-weight="700" font-size="11" fill="#4b5563" text-anchor="middle">MENDUKUNG SEMUA PEMBAYARAN DIGITAL</text>
+  <text x="200" y="465" font-family="'Plus Jakarta Sans', sans-serif" font-weight="600" font-size="10" fill="#9ca3af" text-anchor="middle">BCA • Mandiri • BRI • BNI • GoPay • OVO • DANA • ShopeePay</text>
+  <text x="200" y="490" font-family="'Plus Jakarta Sans', sans-serif" font-weight="500" font-size="9" fill="#15803d" text-anchor="middle">✓ Terverifikasi Aman oleh Bank Indonesia &amp; ASPI</text>
+</svg>

@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard IoT Pengairan & Energi - Agro-Tourism Intelligence</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 52px;
+            height: 28px;
+        }
+        .switch input { opacity: 0; width: 0; height: 0; }
+        .slider {
+            position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0;
+            background-color: #cbd5e1; transition: .4s; border-radius: 34px;
+        }
+        .slider:before {
+            position: absolute; content: ""; height: 20px; width: 20px; left: 4px; bottom: 4px;
+            background-color: white; transition: .4s; border-radius: 50%;
+        }
+        input:checked + .slider { background-color: #10b981; }
+        input:checked + .slider:before { transform: translateX(24px); }
+    </style>
+</head>
+<body class="bg-slate-100 font-sans text-slate-800">
+
+    <!-- Top Navigation Bar -->
+    <nav class="bg-slate-900 text-white px-6 py-4 flex justify-between items-center shadow-lg">
+        <div class="flex items-center space-x-3">
+            <i data-lucide="sprout" class="text-emerald-400 w-8 h-8"></i>
+            <div>
+                <h1 class="text-xl font-bold leading-none">Agro-Tourism Intelligence System</h1>
+                <p class="text-xs text-slate-400 mt-1">Coffee Avocado Durian Center Wonosalam</p>
+            </div>
+        </div>
+        <div class="flex items-center space-x-4">
+            <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 mr-2 animate-pulse"></span> IoT Online
+            </span>
+            <span id="current-time" class="text-sm font-mono text-slate-300">--:--:--</span>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="max-w-7xl mx-auto p-6 space-y-6">
+
+        <!-- Metrics Overview Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Suhu Udara -->
+            <div class="bg-white rounded-xl p-5 shadow-sm border border-slate-200">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Suhu Lingkungan</p>
+                        <h3 class="text-3xl font-extrabold text-slate-800 mt-2"><span id="val-suhu">28.5</span> <span class="text-lg font-normal text-slate-500">°C</span></h3>
+                    </div>
+                    <div class="p-3 bg-amber-50 text-amber-600 rounded-lg">
+                        <i data-lucide="thermometer" class="w-6 h-6"></i>
+                    </div>
+                </div>
+                <p class="text-xs text-slate-400 mt-3">Status: Normal (Batas Target 25-32°C)</p>
+            </div>
+
+            <!-- Kelembapan Tanah -->
+            <div class="bg-white rounded-xl p-5 shadow-sm border border-slate-200">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Kelembapan Tanah</p>
+                        <h3 class="text-3xl font-extrabold text-slate-800 mt-2"><span id="val-kelembapan">62</span> <span class="text-lg font-normal text-slate-500">%</span></h3>
+                    </div>
+                    <div class="p-3 bg-blue-50 text-blue-600 rounded-lg">
+                        <i data-lucide="droplets" class="w-6 h-6"></i>
+                    </div>
+                </div>
+                <p class="text-xs text-slate-400 mt-3">Zona Kopi & Durian Cukup Terairi</p>
+            </div>
+
+            <!-- Tegangan Solar Panel -->
+            <div class="bg-white rounded-xl p-5 shadow-sm border border-slate-200">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Tegangan Solar Panel</p>
+                        <h3 class="text-3xl font-extrabold text-slate-800 mt-2"><span id="val-tegangan">26.4</span> <span class="text-lg font-normal text-slate-500">V</span></h3>
+                    </div>
+                    <div class="p-3 bg-yellow-50 text-yellow-600 rounded-lg">
+                        <i data-lucide="zap" class="w-6 h-6"></i>
+                    </div>
+                </div>
+                <p class="text-xs text-slate-400 mt-3">Pengisian Baterai Lithium (LiFePO4)</p>
+            </div>
+
+            <!-- Kontrol Pompa Air -->
+            <div class="bg-white rounded-xl p-5 shadow-sm border border-slate-200 flex flex-col justify-between">
+                <div>
+                    <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Status Pompa Utama</p>
+                    <div class="flex items-center justify-between mt-2">
+                        <span id="label-pompa" class="text-lg font-bold text-slate-600">OFF</span>
+                        <label class="switch">
+                            <input type="checkbox" id="toggle-pompa" onchange="togglePump(this.checked)">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+                <div class="pt-2 border-t border-slate-100 flex justify-between items-center text-xs text-slate-500">
+                    <span>Mode Operasi:</span>
+                    <span id="mode-pompa" class="font-semibold text-emerald-600">Otomatis / Remote</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Monitoring Charts -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- Grafik Suhu dan Kelembapan -->
+            <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-200">
+                <div class="flex justify-between items-center mb-4">
+                    <h2 class="font-bold text-slate-700 flex items-center gap-2">
+                        <i data-lucide="line-chart" class="w-5 h-5 text-emerald-600"></i>
+                        Pencatatan Suhu & Kelembapan
+                    </h2>
+                    <span class="text-xs bg-slate-100 text-slate-600 px-2 py-1 rounded">Real-time</span>
+                </div>
+                <div class="relative h-64">
+                    <canvas id="chartSuhuKelembapan"></canvas>
+                </div>
+            </div>
+
+            <!-- Grafik Tegangan Solar Panel -->
+            <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-200">
+                <div class="flex justify-between items-center mb-4">
+                    <h2 class="font-bold text-slate-700 flex items-center gap-2">
+                        <i data-lucide="activity" class="w-5 h-5 text-amber-500"></i>
+                        Record Penggunaan Tegangan PV & Baterai
+                    </h2>
+                    <span class="text-xs bg-slate-100 text-slate-600 px-2 py-1 rounded">24 Volt System</span>
+                </div>
+                <div class="relative h-64">
+                    <canvas id="chartTegangan"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Table Log Aktivitas Saklar / Pump Record -->
+        <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5">
+            <h2 class="font-bold text-slate-700 mb-4 flex items-center gap-2">
+                <i data-lucide="history" class="w-5 h-5 text-blue-600"></i>
+                Log Aktivitas Rekam On / Off Sistem Pengairan
+            </h2>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left text-sm border-collapse">
+                    <thead>
+                        <tr class="bg-slate-50 border-b border-slate-200 text-slate-500 font-semibold">
+                            <th class="p-3">Waktu / Timestamp</th>
+                            <th class="p-3">Status Saklar Pompa</th>
+                            <th class="p-3">Kelembapan Saat Aktif</th>
+                            <th class="p-3">Tegangan Sistem</th>
+                            <th class="p-3">Pemicu (Trigger)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="table-log" class="divide-y divide-slate-100">
+                        <!-- Data log diisi oleh JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- JavaScript Logic -->
+    <script>
+        lucide.createIcons();
+
+        // 1. Inisialisasi Chart Suhu & Kelembapan
+        const ctxEnv = document.getElementById('chartSuhuKelembapan').getContext('2d');
+        const chartEnv = new Chart(ctxEnv, {
+            type: 'line',
+            data: {
+                labels: [],
+                datasets: [
+                    {
+                        label: 'Suhu (°C)',
+                        borderColor: '#f59e0b',
+                        backgroundColor: 'rgba(245, 158, 11, 0.1)',
+                        data: [],
+                        tension: 0.3,
+                        fill: true
+                    },
+                    {
+                        label: 'Kelembapan (%)',
+                        borderColor: '#3b82f6',
+                        backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                        data: [],
+                        tension: 0.3,
+                        fill: true
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: { y: { beginAtZero: false } }
+            }
+        });
+
+        // 2. Inisialisasi Chart Tegangan Solar Panel
+        const ctxVolt = document.getElementById('chartTegangan').getContext('2d');
+        const chartVolt = new Chart(ctxVolt, {
+            type: 'line',
+            data: {
+                labels: [],
+                datasets: [{
+                    label: 'Tegangan Solar Panel (V)',
+                    borderColor: '#10b981',
+                    backgroundColor: 'rgba(16, 185, 129, 0.15)',
+                    data: [],
+                    tension: 0.2,
+                    fill: true
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        min: 20,
+                        max: 30
+                    }
+                }
+            }
+        });
+
+        // Helper Fungsi Jam & Format Waktu
+        function updateTime() {
+            const now = new Date();
+            document.getElementById('current-time').innerText = now.toLocaleTimeString('id-ID');
+        }
+        setInterval(updateTime, 1000);
+        updateTime();
+
+        // 3. Logika Simulasi Data IoT (Dapat diganti dengan MQTT/API Server)
+        function generateDataIoT() {
+            const timeStr = new Date().toLocaleTimeString('id-ID');
+
+            // Nilai acak simulasi bacaan sensor
+            const suhu = (27 + Math.random() * 3).toFixed(1);
+            const kelembapan = Math.floor(55 + Math.random() * 20);
+            const tegangan = (25 + Math.random() * 2.5).toFixed(1);
+
+            // Update UI Card
+            document.getElementById('val-suhu').innerText = suhu;
+            document.getElementById('val-kelembapan').innerText = kelembapan;
+            document.getElementById('val-tegangan').innerText = tegangan;
+
+            // Push Data ke Chart Suhu & Kelembapan
+            if (chartEnv.data.labels.length > 8) {
+                chartEnv.data.labels.shift();
+                chartEnv.data.datasets[0].data.shift();
+                chartEnv.data.datasets[1].data.shift();
+            }
+            chartEnv.data.labels.push(timeStr);
+            chartEnv.data.datasets[0].data.push(suhu);
+            chartEnv.data.datasets[1].data.push(kelembapan);
+            chartEnv.update();
+
+            // Push Data ke Chart Tegangan
+            if (chartVolt.data.labels.length > 8) {
+                chartVolt.data.labels.shift();
+                chartVolt.data.datasets[0].data.shift();
+            }
+            chartVolt.data.labels.push(timeStr);
+            chartVolt.data.datasets[0].data.push(tegangan);
+            chartVolt.update();
+        }
+
+        // Interval pemicu data simulasi sensor setiap 3 detik
+        setInterval(generateDataIoT, 3000);
+
+        // 4. Fitur Kontrol & Rekam Saklar Pompa (Manual/Otomatis)
+        function togglePump(status) {
+            const label = document.getElementById('label-pompa');
+            const stateStr = status ? 'ON' : 'OFF';
+            
+            label.innerText = stateStr;
+            label.className = status ? 'text-lg font-bold text-emerald-600' : 'text-lg font-bold text-slate-600';
+
+            // Dapatkan nilai sensor saat saklar dipicu
+            const now = new Date().toLocaleString('id-ID');
+            const kelembapan = document.getElementById('val-kelembapan').innerText + '%';
+            const tegangan = document.getElementById('val-tegangan').innerText + ' V';
+            const trigger = status ? 'Manual Remote (Dashboard)' : 'Manual Off / Target Reached';
+
+            // Catat log saklar pada Tabel
+            addLogEntry(now, stateStr, kelembapan, tegangan, trigger);
+
+            // SIMULASI TERHUBUNG DENGAN IOT DEVICE:
+            // Jika Anda menggunakan MQTT atau HTTP POST ke ESP32/NodeMCU, panggil fungsi di sini:
+            /*
+               fetch('/api/pump-control', {
+                   method: 'POST',
+                   headers: { 'Content-Type': 'application/json' },
+                   body: JSON.stringify({ state: stateStr })
+               });
+            */
+        }
+
+        function addLogEntry(time, state, hum, volt, trigger) {
+            const tbody = document.getElementById('table-log');
+            const row = document.createElement('tr');
+            
+            const badgeClass = state === 'ON' 
+                ? 'bg-emerald-100 text-emerald-700 border-emerald-300' 
+                : 'bg-slate-100 text-slate-700 border-slate-300';
+
+            row.innerHTML = `
+                <td class="p-3 text-slate-600 font-mono text-xs">${time}</td>
+                <td class="p-3"><span class="px-2 py-0.5 text-xs font-semibold rounded border ${badgeClass}">${state}</span></td>
+                <td class="p-3 text-slate-600">${hum}</td>
+                <td class="p-3 text-slate-600">${volt}</td>
+                <td class="p-3 text-slate-500 text-xs">${trigger}</td>
+            `;
+            
+            tbody.insertBefore(row, tbody.firstChild);
+        }
+
+        // Dummy awal log
+        addLogEntry(new Date().toLocaleString('id-ID'), 'OFF', '60%', '26.1 V', 'Inisialisasi Sistem');
+    </script>
+</body>
+</html>
